@@ -1,8 +1,8 @@
-name: GitHub Actions Runner W PSQL 2
+name: GitHub Actions Runner 2
 version: "1.5.2"
-slug: github_actions_runner_psql_2
+slug: github_actions_runner_2
 description: Self-hosted GitHub Actions runner for Home Assistant
-url: https://github.com/bad33ndj3/home-assistant-github-runner-add-on
+url: https://github.com/bad33ndj3/home-assistant-github-runner-add-on/tree/main/github-runner-2
 arch:
   - aarch64
   - amd64
