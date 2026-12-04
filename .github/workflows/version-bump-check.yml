@@ -8,6 +8,9 @@ on:
       - 'config.yaml'
       - '**'
 
+permissions:
+  contents: read
+
 jobs:
   check-version-bump:
     name: Verify version bump in config.yaml
@@ -15,9 +18,10 @@ jobs:
 
     steps:
       - name: Checkout PR branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Get current version from PR
         id: pr-version
@@ -37,10 +41,10 @@ jobs:
           echo "Main version: $MAIN_VERSION"
 
       - name: Compare versions
+        env:
+          PR_VERSION: ${{ steps.pr-version.outputs.version }}
+          MAIN_VERSION: ${{ steps.main-version.outputs.version }}
         run: |
-          PR_VERSION="${{ steps.pr-version.outputs.version }}"
-          MAIN_VERSION="${{ steps.main-version.outputs.version }}"
-
           echo "Comparing versions:"
           echo "  Main branch: $MAIN_VERSION"
           echo "  PR branch:   $PR_VERSION"
